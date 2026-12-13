@@ -752,29 +752,38 @@ def main() -> None:
             "  - wykres_3_projekty_rozklad.png"
         )
 
-        # Budowa samodzielnego pliku HTML z wbudowanymi danymi do Witryn Google (Google Sites)
-        template_html = "nyc_budget_dashboard.html"
-        standalone_html = "dashboard_google_sites.html"
-        if os.path.exists(template_html) and os.path.exists(AGGREGATED_PROJECTS_CSV_PATH):
+        # Automatyczna aktualizacja danych zaszytych wewnątrz nyc_budget_dashboard.html
+        dashboard_html_path = "nyc_budget_dashboard.html"
+        start_marker = "// === EMBEDDED_CSV_START ==="
+        end_marker = "// === EMBEDDED_CSV_END ==="
+
+        if os.path.exists(dashboard_html_path) and os.path.exists(AGGREGATED_PROJECTS_CSV_PATH):
             with open(AGGREGATED_PROJECTS_CSV_PATH, "r", encoding="utf-8") as f_csv:
                 csv_payload = json.dumps(f_csv.read())
-            with open(template_html, "r", encoding="utf-8") as f_html:
+            with open(dashboard_html_path, "r", encoding="utf-8") as f_html:
                 html_source = f_html.read()
-            placeholder = 'const EMBEDDED_CSV_TEXT = "";'
-            if placeholder in html_source:
-                html_bundled = html_source.replace(
-                    placeholder, f"const EMBEDDED_CSV_TEXT = {csv_payload};", 1
-                )
-                with open(standalone_html, "w", encoding="utf-8") as f_out:
-                    f_out.write(html_bundled)
+
+            if start_marker in html_source and end_marker in html_source:
+                start_idx = html_source.index(start_marker) + len(start_marker)
+                end_idx = html_source.index(end_marker)
+                if start_idx < end_idx:
+                    injected_block = f"\n        const EMBEDDED_CSV_TEXT = {csv_payload};\n        "
+                    html_updated = html_source[:start_idx] + injected_block + html_source[end_idx:]
+                    with open(dashboard_html_path, "w", encoding="utf-8") as f_out:
+                        f_out.write(html_updated)
+                    print(
+                        f"\nZaktualizowano dane bezpośrednio w pliku: {dashboard_html_path}\n"
+                        f"  -> Zaszyto {len(projects_df)} projektów (gotowe do otwarcia lokalnie, na GitHubie i Google Sites)."
+                    )
+            else:
                 print(
-                    f"\nZapisano samodzielny dashboard do Witryn Google: {standalone_html}\n"
-                    "  -> Zawiera wbudowane 173 projekty (wykresy otworzą się od razu bez wgrywania CSV)."
+                    f"\n[UWAGA] W pliku '{dashboard_html_path}' nie znaleziono znaczników "
+                    f"'{start_marker}' oraz '{end_marker}'. Dane HTML nie zostały nadpisane."
                 )
         else:
             print(
-                f"\n[INFO] Zapisz szablon '{template_html}' w tym folderze i uruchom skrypt ponownie,\n"
-                f"aby wygenerować gotowy plik '{standalone_html}' z wbudowanymi danymi do Witryn Google."
+                f"\n[INFO] Umieść plik '{dashboard_html_path}' w folderze projektu, "
+                "aby Python automatycznie aktualizował w nim dane po każdym uruchomieniu."
             )
     except Exception as error:
         print(f"\n[BŁĄD KRYTYCZNY] {error}", file=sys.stderr)

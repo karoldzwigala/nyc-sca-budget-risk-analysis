@@ -98,5 +98,3 @@ Uzupełniająca analiza na poziomie pojedynczych faz (`1 wiersz = 1 faza`) obję
 * **`nyc_projects_aggregated.csv`** — zagregowany zbiór wynikowy obejmujący `173` unikalne projekty szkolne NYC SCA.
 * **`nyc_budget_dashboard.html`** — interaktywny dashboard przeglądarkowy (HTML / Tailwind CSS / D3.js) prezentujący wniosek portfelowy, karty KPI, wykresy z filtrowaniem krzyżowym, symulator scenariuszy `P80 / P90 / P95` oraz panel ograniczeń.
 * **`zrzuty ekranu`** — zrzuty ekranu dashboardu oraz wygenerowane wykresy analityczne (`wykres_1_projekty_typy.png`, `wykres_2_projekty_skala.png`, `wykres_3_projekty_rozklad.png`).
-
-*Kod analityczny w Pythonie oraz interaktywny dashboard HTML powstały z pomocą narzędzia AI (Gemini).*

@@ -7,7 +7,7 @@ Analiza 173 zakończonych szkolnych projektów inwestycyjnych New York City Scho
 - Progi rezerwy dla całego portfela: **P80 = −0,4%**, **P90 = +2,3%**, **P95 = +12,3%**.
 - Próba to tylko **2,1%** wszystkich projektów (wyłącznie zakończone, z kompletnymi danymi finansowymi), więc wyniki opisują tę próbę i nie wolno ich uogólniać na cały portfel SCA.
 
-**Dashboard:** [dashboard-budget-nyc](https://sites.google.com/view/dashboard-budget-nyc/strona-g%C5%82%C3%B3wna) (interaktywny, D3.js) · plik lokalny: `nyc_budget_dashboard.html`
+**Dashboard (interaktywny, D3.js):** [otwórz dashboard](https://karoldzwigala.github.io/nyc-sca-budget-risk-analysis/nyc_budget_dashboard.html) · kod: `nyc_budget_dashboard.html`
 
 ---
 
@@ -28,7 +28,7 @@ Analiza 173 zakończonych szkolnych projektów inwestycyjnych New York City Scho
 
 Dodatkowe filtry (budżet projektu ≥ 10 000 USD, wydatki > 0) nie usunęły żadnego projektu.
 
-**Braki danych:** w kolumnach finansowych i datach występują kody tekstowe `PNS` i `IEH`. Zamieniono je na braki (`NaN`). Znaczenie tych kodów jest niepotwierdzone. To one odpowiadają za większość odrzuceń w lejku powyżej, więc to najważniejsze ograniczenie analizy.
+**Braki danych:** w kolumnach finansowych i datach występują kody tekstowe `PNS` i `IEH`. Zamieniono je na braki (`NaN`). Znaczenie tych kodów jest niepotwierdzone. Brak kwot związany z tymi kodami spowodował odrzucenie 893 z 1 066 zakończonych projektów (84%) w ostatnim kroku lejka, więc to najważniejsze ograniczenie analizy.
 
 ## 2. Wyniki (n = 173)
 
@@ -80,7 +80,7 @@ Korekty wprowadzone w trakcie pracy:
 
 ## 6. Jak uruchomić
 
-1. Pobierz dane ze zbioru wskazanego w sekcji 1 jako plik CSV i zapisz go w folderze projektu pod nazwą `export.csv`.
+1. Pobierz dane ze zbioru wskazanego w sekcji 1 jako plik CSV i zapisz go w folderze projektu pod nazwą `export.csv`. Zbiór bywa aktualizowany przez miasto, więc na świeżo pobranych danych wyniki mogą się nieznacznie różnić od opisanych powyżej.
 2. Zainstaluj Pythona 3 i biblioteki: `pip install pandas numpy matplotlib seaborn` (`seaborn` jest opcjonalny, służy wyłącznie do wygładzania krzywej KDE na histogramie).
 3. Uruchom: `python analiza_nyc_sca.py`. Skrypt zapisze `nyc_projects_aggregated.csv`, wykresy PNG oraz zaktualizuje dane zaszyte w `nyc_budget_dashboard.html`.
 
